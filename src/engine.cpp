@@ -1,5 +1,5 @@
 #include <gnc/engine.hpp>
-#include <iostream>
+#include <string>
 
 // Store the engine's vacuum performance and nozzle area.
 // The engine starts shut down, with the throttle closed.
@@ -77,4 +77,19 @@ void Engine::checkThrottle(){
 void Engine::setThrottle(double new_throttle){
     this->throttle = new_throttle;
     this->checkThrottle();
+}
+
+std::string const Engine::toString(int numberTab) const {
+    std::string tabs = "\n";
+    for(int i = 0; i < numberTab; ++i){
+        tabs += "\t";
+    }
+    std::string result = 
+        tabs + "engine:" + 
+        tabs + "\tF_vac: " + std::to_string(this->F_vac) + 
+        tabs + "\tIsp_vac: " + std::to_string(this->Isp_vac) + 
+        tabs + "\tA_nozzle: " + std::to_string(this->A_nozzle) + 
+        tabs + "\tthrottle: " + std::to_string(this->throttle);
+
+    return result;
 }
