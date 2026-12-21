@@ -27,7 +27,7 @@ class Stage{
          * @param engine The stage's engine (copied into the stage).
          * @param mass   Initial mass of the stage [kg].
          */
-        Stage(Engine engine, double mass);
+        Stage(Engine engine, double mass, double dry_mass);
 
         /**
          * @brief Advance the stage by one step.
@@ -59,6 +59,7 @@ class Stage{
         Engine engine;          ///< Engine of this stage.
         double initial_mass;    ///< Mass at creation [kg].
         double mass;            ///< Current mass [kg].
+        double dry_mass;
         int state;              ///< Current state, one of ::STG_STATUS.
 
         /**

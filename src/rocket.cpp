@@ -16,14 +16,15 @@ void Rocket::init_yaml(std::string path){
     this->stages.clear();
     this->stages.reserve(nbStage);
     std::string stage;
-    double mass,F_vac,Isp_vac,A_nozzle;
+    double mass,dry_mass,F_vac,Isp_vac,A_nozzle;
     for(int i = 0; i < nbStage; ++i){
         stage = "stage" + std::to_string(i + 1); // stages are numbered from 1 in the YAML
         mass = cfg["rocket"][stage]["mass"].as<double>();
+        dry_mass = cfg["rocket"][stage]["dry_mass"].as<double>();
         F_vac = cfg["rocket"][stage]["engine"]["F_vac"].as<double>();
         Isp_vac = cfg["rocket"][stage]["engine"]["Isp_vac"].as<double>();
         A_nozzle = cfg["rocket"][stage]["engine"]["A_nozzle"].as<double>();
-        this->stages.emplace_back(Engine(F_vac,Isp_vac,A_nozzle), mass);
+        this->stages.emplace_back(Engine(F_vac,Isp_vac,A_nozzle), mass, dry_mass);
     }
 }
 

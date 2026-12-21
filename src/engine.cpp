@@ -1,5 +1,6 @@
 #include <gnc/engine.hpp>
 #include <string>
+#include <algorithm>
 
 // Store the engine's vacuum performance and nozzle area.
 // The engine starts shut down, with the throttle closed.

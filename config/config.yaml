@@ -2,13 +2,15 @@ rocket:
   nbstage: 2
   stage1:
     mass: 1200.0 # [Kg]
+    dry_mass: 200.0 # [Kg]
     engine:
-      F_vac:  23.7 # [N]
+      F_vac:  150000.0 # [N]
       Isp_vac: 300.0 # [s]
-      A_nozzle: 12.0 # [m²]
+      A_nozzle: 0.3 # [m²]
   stage2:
     mass: 12000.0 # [Kg]
+    dry_mass: 200.0 # [Kg]
     engine:
-      F_vac:  230.7 # [N]
-      Isp_vac: 3000.0 # [s]
-      A_nozzle: 13.0 # [m²]
+      F_vac:  23000.0 # [N]
+      Isp_vac: 340.0 # [s]
+      A_nozzle: 0.02 # [m²]

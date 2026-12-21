@@ -2,7 +2,7 @@
 #include <gnc/stage.hpp>
 
 
-Stage::Stage(Engine engine, double mass) : engine(engine), initial_mass(mass), mass(mass), state(ENGINE_OFF) {}
+Stage::Stage(Engine engine, double mass, double dry_mass) : engine(engine), initial_mass(mass), mass(mass),dry_mass(dry_mass), state(ENGINE_OFF) {}
 
 void Stage::update(){
     if(this->state == ENGINE_ON){
