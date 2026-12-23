@@ -3,14 +3,18 @@ rocket:
   stage1:
     mass: 12000.0 # [Kg]
     dry_mass: 200.0 # [Kg]
+    height: 20 # [m]
     engine:
       F_vac:  150000.0 # [N]
       Isp_vac: 300.0 # [s]
-      A_nozzle: 0.3 # [m²]
+      A_nozzle: 0.2 # [m²]
+      MaxAngle: 0.122 # [rad]
   stage2:
     mass: 1200.0 # [Kg]
     dry_mass: 200.0 # [Kg]
+    height: 5 # [m]
     engine:
       F_vac:  23000.0 # [N]
       Isp_vac: 340.0 # [s]
       A_nozzle: 0.02 # [m²]
+      MaxAngle: 0.122 # [rad]

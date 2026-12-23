@@ -1,8 +1,11 @@
 #include <gnc/engine.hpp>
 #include <string>
 #include <algorithm>
+#include <Eigen/Core>
+#include <string>
+#include <yaml-cpp/yaml.h>
 
-Engine::Engine(double F_vac, double Isp_vac, double A_nozzle) : F_vac(F_vac), Isp_vac(Isp_vac), A_nozzle(A_nozzle), throttle(0.0), ignited(false){
+Engine::Engine(double F_vac, double Isp_vac, double A_nozzle, double maxAngle) : F_vac(F_vac), Isp_vac(Isp_vac), A_nozzle(A_nozzle), throttle(0.0), ignited(false), maxAngleTuyere(maxAngle), tuyereAngle(0.0){
 }
 
 Engine::~Engine(){}
@@ -78,4 +81,18 @@ std::string const Engine::toString(int numberTab) const {
         tabs + "\tthrottle: " + std::to_string(this->throttle);
 
     return result;
+}
+
+double Engine::getAngle() const {
+    return this->tuyereAngle;
+}
+
+void Engine::setAngle(double newAngle){
+    if(newAngle < -this->maxAngleTuyere){
+        newAngle = -this->maxAngleTuyere;
+    } else if (newAngle > this->maxAngleTuyere) {
+        newAngle = this->maxAngleTuyere;
+    }
+
+    this->tuyereAngle = newAngle;
 }

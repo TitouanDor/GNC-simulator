@@ -2,7 +2,7 @@
 #include <gnc/stage.hpp>
 
 
-Stage::Stage(Engine engine, double mass, double dry_mass) : engine(engine), initial_mass(mass), mass(mass),dry_mass(dry_mass), state(ENGINE_OFF) {}
+Stage::Stage(Engine engine, double mass, double dry_mass, double height) : engine(engine), initial_mass(mass), mass(mass),dry_mass(dry_mass), state(ENGINE_OFF), height(height) {}
 
 void Stage::update(double dt){
     if(this->state == ENGINE_ON){
@@ -78,4 +78,29 @@ void Stage::decouple(){
 
 void Stage::setEngineThrottle(double x){
     this->engine.setThrottle(x);
+}
+
+double Stage::getEngineAngle() const{
+    return this->engine.getAngle();
+}
+
+void Stage::setEngineAngle(double newAngle){
+    this->engine.setAngle(newAngle);
+}
+
+double Stage::getHeight(){
+    return this->height;
+}
+
+double Stage::localCg(){
+    double hFuel = height * (mass / initial_mass);
+    return (dry_mass * height/2 + mass * hFuel/2) / (dry_mass + mass);
+}
+
+double Stage::localInertia(){
+    double hFuel = height * (mass / initial_mass);
+    double cg = localCg();
+    double dDry  = height/2 - cg;
+    double dFuel = hFuel/2  - cg;
+    return dry_mass * height*height/12 + dry_mass * dDry*dDry + mass * hFuel*hFuel/12 + mass * dFuel*dFuel;
 }

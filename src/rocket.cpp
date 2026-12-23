@@ -7,7 +7,7 @@
 #include <vector>
 #include <yaml-cpp/yaml.h>
 
-Rocket::Rocket(std::string path_to_yaml) : angle(M_PI/2.0){
+Rocket::Rocket(std::string path_to_yaml) : angle(M_PI/2.0), q(0.0) {
     this->init_yaml(path_to_yaml);
     this->position = Eigen::Vector2d::Zero();
     this->speed = Eigen::Vector2d::Zero();
@@ -24,15 +24,17 @@ void Rocket::init_yaml(std::string path){
     this->stages.clear();
     this->stages.reserve(nbStage);
     std::string stage;
-    double mass,dry_mass,F_vac,Isp_vac,A_nozzle;
+    double mass,dry_mass,F_vac,Isp_vac,A_nozzle,maxAngle,height;
     for(int i = 0; i < nbStage; ++i){
         stage = "stage" + std::to_string(i + 1); // stages are numbered from 1 in the YAML
         mass = cfg["rocket"][stage]["mass"].as<double>();
         dry_mass = cfg["rocket"][stage]["dry_mass"].as<double>();
+        height = cfg["rocket"][stage]["height"].as<double>();
         F_vac = cfg["rocket"][stage]["engine"]["F_vac"].as<double>();
         Isp_vac = cfg["rocket"][stage]["engine"]["Isp_vac"].as<double>();
         A_nozzle = cfg["rocket"][stage]["engine"]["A_nozzle"].as<double>();
-        this->stages.emplace_back(Engine(F_vac,Isp_vac,A_nozzle), mass, dry_mass);
+        maxAngle = cfg["rocket"][stage]["engine"]["MaxAngle"].as<double>();
+        this->stages.emplace_back(Engine(F_vac,Isp_vac,A_nozzle, maxAngle), mass, dry_mass, height);
     }
 }
 
@@ -66,7 +68,13 @@ void Rocket::update(const double dt, const double p_atm){
     double thrust = active.getThrust(p_atm);
     double mass = this->getTotalMass();
 
-    Eigen::Vector2d F_thrust(cos(angle) * thrust, sin(angle) * thrust);
+    double engineAngle = active.getEngineAngle();
+
+    this->q += (-thrust*this->getLeverArm()*sin(engineAngle))*dt/this->getInertia();
+
+    this->angle += this->q*dt;
+
+    Eigen::Vector2d F_thrust(cos(this->angle+engineAngle) * thrust, sin(this->angle+engineAngle) * thrust);
     Eigen::Vector2d F_gravity(0.0, -mass * G0);
     Eigen::Vector2d F = F_thrust + F_gravity;
     this->speed += (F/mass)*dt;
@@ -112,4 +120,33 @@ std::string Rocket::getStatus(){
 
 
     return result;
+}
+
+double Rocket::getLeverArm(){
+    double totalMass = 0.0;
+    double moment = 0.0;
+    double totalHeight = 0.0;
+
+    for(size_t i = 0; i < this->stages.size(); ++i){
+        if(this->stages[i].getState() != DECOUPLED){
+            totalMass += this->stages[i].getMass();
+            moment += this->stages[i].getMass() * (totalHeight + this->stages[i].localCg());
+            totalHeight += this->stages[i].getHeight();
+        }
+    }
+    return moment/totalMass;
+}
+
+double Rocket::getInertia(){
+    double cg = this->getLeverArm();
+    double inertia = 0.0;
+    double base = 0.0;
+    for(size_t i = 0; i < this->stages.size(); ++i){
+        if(this->stages[i].getState() != DECOUPLED){
+            const double d = base + this->stages[i].localCg() - cg;
+            inertia += this->stages[i].localInertia() + this->stages[i].getMass() * d * d;
+            base += this->stages[i].getHeight();
+        }
+    }
+    return inertia;
 }

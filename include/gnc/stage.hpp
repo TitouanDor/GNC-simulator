@@ -28,7 +28,7 @@ class Stage{
          * @param mass     Initial propellant mass [kg].
          * @param dry_mass Mass of the empty stage (structure and engine) [kg].
          */
-        Stage(Engine engine, double mass, double dry_mass);
+        Stage(Engine engine, double mass, double dry_mass, double height);
 
         /**
          * @brief Advance the stage by one time step.
@@ -91,6 +91,15 @@ class Stage{
          */
         void setEngineThrottle(double x);
 
+        double getEngineAngle() const;
+
+        void setEngineAngle(double newAngle);
+
+        double getHeight();
+
+        double localCg();
+
+        double localInertia();
 
     private:
         Engine engine;          ///< Engine of this stage.
@@ -98,6 +107,7 @@ class Stage{
         double mass;            ///< Propellant left [kg].
         double dry_mass;        ///< Mass of the empty stage [kg].
         int state;              ///< Current state, one of ::STG_STATUS.
+        double height;
 
         /**
          * @brief Change the current state of the stage.

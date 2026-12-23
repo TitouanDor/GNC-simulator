@@ -24,7 +24,7 @@ class Engine{
          * @param Isp_vac  Vacuum specific impulse [s].
          * @param A_nozzle Nozzle exit area [m²].
          */
-        Engine(double F_vac, double Isp_vac, double A_nozzle);
+        Engine(double F_vac, double Isp_vac, double A_nozzle, double maxAngle);
 
         /// @brief Destructor.
         ~Engine();
@@ -84,12 +84,18 @@ class Engine{
          */
         std::string const toString(int numberTab = 0) const ;
 
+        double getAngle() const;
+
+        void setAngle(double newAngle);
+
     private:
         double F_vac;     ///< Vacuum thrust at full throttle [N].
         double Isp_vac;   ///< Vacuum specific impulse [s].
         double A_nozzle;  ///< Nozzle exit area [m²].
         double throttle;  ///< Throttle setting, from 0.0 (closed) to 1.0 (full open).
         bool ignited;     ///< True while the engine is running.
+        double maxAngleTuyere;
+        double tuyereAngle;
 
         /// @brief Clamp the throttle into [0.0, 1.0].
         void checkThrottle();

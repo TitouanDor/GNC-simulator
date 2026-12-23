@@ -73,6 +73,10 @@ class Rocket{
          */
         std::string getStatus();
 
+        double getLeverArm();
+
+        double getInertia();
+
     private:
         /**
          * @brief Read the YAML file and create the stages.
@@ -88,5 +92,6 @@ class Rocket{
         Eigen::Vector2d position;   ///< Position (x: horizontal, y: altitude) [m].
         Eigen::Vector2d speed;      ///< Velocity (x: horizontal, y: vertical) [m/s].
         double angle;               ///< Thrust direction from the horizontal [rad] (pi/2 = straight up).
+        double q;                   ///< Angular speed;
 
 };

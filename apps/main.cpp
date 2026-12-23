@@ -10,7 +10,7 @@ int main(int argc, char *argv[]){
     std::cout << "Running simulation ..." << std::endl;
     double dt = 0.5;
     double time = 0;
-    while(time < 6000){
+    while(time < 100){
         rocket.update(dt, 101325);
         std::cout << rocket.getStatus() << std::endl;
         std::cout << rocket.getSpeed() << std::endl;
